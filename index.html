@@ -1,688 +1,672 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.2">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philippines Spiritual Market Deep Dive | ECKANKAR Strategic Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --blue: #38bdf8;
+      --rose: #fb7185;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #2a2210 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 24px 28px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 700; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); max-width: 850px; font-size: 0.98rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .kpi-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi-val { font-size: 1.7rem; font-weight: 700; color: var(--gold); }
+    .kpi-val.teal { color: var(--teal); }
+    .kpi-val.blue { color: var(--blue); }
+    .kpi-val.rose { color: var(--rose); }
+    .kpi-label { font-size: 0.83rem; color: var(--muted); margin-top: 4px; }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    nav.tabs button {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    nav.tabs button:hover { color: var(--text); border-color: var(--gold); }
+    nav.tabs button.active {
+      background: var(--gold);
+      color: #0f172a;
+      border-color: var(--gold);
+    }
+
+    .panel { display: none; animation: fadeIn 0.25s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--text); }
+    .card h3 { font-size: 0.98rem; margin: 14px 0 6px; color: var(--gold); }
+    .card p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 10px; }
+
+    .verdict-box {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(245, 158, 11, 0.1));
+      border: 1px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .verdict-box h2 { color: var(--teal); font-size: 1.15rem; margin-bottom: 8px; }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; color: #e2e8f0; }
+    .bar-track { background: #0f172a; height: 10px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--gold); }
+    .bar-fill.teal { background: var(--teal); }
+    .bar-fill.blue { background: var(--blue); }
+    .bar-fill.rose { background: var(--rose); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--gold); font-weight: 600; background: rgba(15, 23, 42, 0.5); }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--teal); color: #0f172a; border-color: var(--teal); font-weight: 600; }
+
+    .msg-preview {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+    .msg-preview .tag { font-size: 0.75rem; color: var(--teal); font-weight: 700; text-transform: uppercase; }
+    .msg-preview h4 { font-size: 1.05rem; margin: 4px 0 8px; color: #fff; }
+    .msg-preview p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px; }
+
+    .step-list { list-style: none; }
+    .step-list li {
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    .step-list li span.num {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .warn-note {
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.86rem;
+      color: #fecdd3;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Philippines Spiritual Market Deep Dive | ECKANKAR Strategic Dashboard&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--surface: #1e293b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--surface-alt: #273549;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--border: #334155;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text: #f8fafc;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--muted: #94a3b8;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--gold: #f59e0b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--gold-soft: rgba(245, 158, 11, 0.14);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--teal: #14b8a6;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--teal-soft: rgba(20, 184, 166, 0.14);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--blue: #38bdf8;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--rose: #fb7185;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--radius: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; margin: 0; padding: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.6;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #2a2210 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 36px 24px 28px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.badge {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--gold-soft);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--gold);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(245, 158, 11, 0.35);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 4px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.04em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1 { font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 700; margin-bottom: 10px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.subtitle { color: var(--muted); max-width: 850px; font-size: 0.98rem; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(30, 41, 59, 0.85);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px 18px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-val { font-size: 1.7rem; font-weight: 700; color: var(--gold); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-val.teal { color: var(--teal); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-val.blue { color: var(--blue); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-val.rose { color: var(--rose); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-label { font-size: 0.83rem; color: var(--muted); margin-top: 4px; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav.tabs {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 24px 0 22px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav.tabs button {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav.tabs button:hover { color: var(--text); border-color: var(--gold); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav.tabs button.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--gold);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--gold);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.panel { display: none; animation: fadeIn 0.25s ease; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.panel.active { display: block; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 20px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px 22px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--text); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card h3 { font-size: 0.98rem; margin: 14px 0 6px; color: var(--gold); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 10px; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.verdict-box {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(245, 158, 11, 0.1));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--teal);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px 22px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.verdict-box h2 { color: var(--teal); font-size: 1.15rem; margin-bottom: 8px; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar-row { margin-bottom: 12px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar-meta { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; color: #e2e8f0; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar-track { background: #0f172a; height: 10px; border-radius: 999px; overflow: hidden; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar-fill { height: 100%; border-radius: 999px; background: var(--gold); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar-fill.teal { background: var(--teal); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar-fill.blue { background: var(--blue); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.bar-fill.rose { background: var(--rose); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>th { color: var(--gold); font-weight: 600; background: rgba(15, 23, 42, 0.5); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>tr:hover td { background: rgba(255, 255, 255, 0.02); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pill-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-alt);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 7px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.84rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pill-btn.active { background: var(--teal); color: #0f172a; border-color: var(--teal); font-weight: 600; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.msg-preview {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-left: 4px solid var(--gold);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.msg-preview .tag { font-size: 0.75rem; color: var(--teal); font-weight: 700; text-transform: uppercase; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.msg-preview h4 { font-size: 1.05rem; margin: 4px 0 8px; color: #fff; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.msg-preview p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-list { list-style: none; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-list li {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-left: 34px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #cbd5e1;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-list li span.num {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 1px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--gold-soft);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--gold);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--gold);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.warn-note {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(251, 113, 133, 0.1);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(251, 113, 133, 0.35);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.86rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fecdd3;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="badge"&gt;Strategic Market Deep Dive • Regional Outreach (PH vs TH)&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Philippines Spiritual Market &amp;amp; ECKANKAR Strategy&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="subtitle"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>Comprehensive research dashboard evaluating Spiritual Café feasibility, unmet Roman Catholic needs, Gen Z &amp;amp; Millennial messaging, Family &amp;amp; Kids programming, active hubs, and regional dynamics in Metro Manila, Davao City, and Koronadal City.</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="kpi-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="kpi-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-val"&gt;78.8%&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-label"&gt;Roman Catholic (PSA 2020 Census; 85.65M of 108.67M household pop.)&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="kpi-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-val rose"&gt;38%&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-label"&gt;Attend weekly services (SWS 2023), while 70% of adult Catholics pray daily&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="kpi-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-val teal"&gt;68% / 48%&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-label"&gt;Gen Z &amp;amp; Millennial high anxiety/stress (MindYou); 70% Gen Z burnout (Deloitte via Lockton)&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="kpi-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-val blue"&gt;603 / 582&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-label"&gt;Manila (EF EPI 2025) &amp;amp; Davao City (2026) English scores — National avg: 569 (#28)&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p1">&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;main class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;nav class="tabs" role="tablist"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="active" data-tab="overview"&gt;1. Verdict &amp;amp; TH vs PH&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button data-tab="catholic"&gt;2. Catholic Unmet Needs&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button data-tab="genz"&gt;3. Gen Z &amp;amp; Millennial Lab&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button data-tab="families"&gt;4. Families &amp;amp; Kids&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button data-tab="competitors"&gt;5. Mantras &amp;amp; Competitors&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button data-tab="language"&gt;6. English, Davao &amp;amp; Koronadal&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button data-tab="roadmap"&gt;7. NGO &amp;amp; 90-Day Plan&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/nav&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="overview" class="panel active"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="verdict-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Executive Verdict: Does "Spiritual Café" Work in the Philippines?&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;Yes—only if localized away from Bangkok's template.&lt;/strong&gt; In Thailand (92.5%–93.5% official Theravada Buddhist; EF EPI 402; informal non-NGO presence), non-theistic café gatherings bypass barriers. In the Philippines (99.5% belief in God in WVS 2012; SEC-registered &lt;em&gt;ECKANKAR Society of the Philippines, Inc.&lt;/em&gt;, Reg. No. AN92000230; Manila EF EPI 603), vague New Age cafés risk suspicion. Re-engineer the format into God-affirming &lt;strong&gt;"Soul Reset &amp;amp; Dream Café"&lt;/strong&gt; third-place sessions, integrate &lt;strong&gt;Families &amp;amp; Kids&lt;/strong&gt; programming, and expand Mandaluyong Center hours alongside provincial hubs like &lt;strong&gt;Davao City&lt;/strong&gt; and &lt;strong&gt;Koronadal City&lt;/strong&gt;.</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Religious Landscape (PSA 2020 Census)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Roman Catholic (85.65M)&lt;/span&gt;&lt;span&gt;78.8%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill" style="width: 78.8%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Islam (6.98M)&lt;/span&gt;&lt;span&gt;6.4%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill teal" style="width: 6.4%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Evangelical (5.25M)&lt;/span&gt;&lt;span&gt;4.8%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill blue" style="width: 4.8%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Protestant — NCCP &amp;amp; others (3.00M)&lt;/span&gt;&lt;span&gt;2.8%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill blue" style="width: 2.8%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Iglesia ni Cristo (2.81M)&lt;/span&gt;&lt;span&gt;2.6%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill rose" style="width: 2.6%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="margin-top:12px; font-size:0.84rem; color:#94a3b8;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>Declared "None" in PSA 2020 is near 0% (43,931 individuals). Meanwhile, Thailand is 92.5%–93.5% Buddhist officially (85%–90% academic estimates) with 32.7% affirming belief in God (WVS).</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Digital Ecosystem Comparison (Digital 2026)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;th&gt;Metric&lt;/th&gt;&lt;th&gt;Thailand&lt;/th&gt;&lt;th&gt;Philippines&lt;/th&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;Internet Users&lt;/td&gt;&lt;td&gt;67.8M (94.7%)&lt;/td&gt;&lt;td&gt;98.0M&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;Social Media Identities&lt;/td&gt;&lt;td&gt;56.6M (79.1%)&lt;/td&gt;&lt;td&gt;95.8M (81.9% of 117M)&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;Weekly Social Time&lt;/td&gt;&lt;td&gt;High regional use&lt;/td&gt;&lt;td&gt;~33h 50m/wk (Meltwater; top-ranked globally)&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;Top Discovery Channels&lt;/td&gt;&lt;td&gt;LINE, Lemon8, TikTok&lt;/td&gt;&lt;td&gt;Facebook (95.8M), Messenger (65.8M), TikTok 18+ (64.0M), YouTube (59.6M), Reddit (15.1M)&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;Legal ECK Structure&lt;/td&gt;&lt;td&gt;Non-NGO / informal&lt;/td&gt;&lt;td&gt;SEC-Registered Non-Stock Corp (AN92000230) + Mandaluyong &amp;amp; Davao hubs&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="catholic" class="panel"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;The 62% Attendance Gap (SWS 2023)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>Filipinos are stepping away from institutional pews while remaining deeply prayerful. SWS reported 83% viewing religion as "very important" (2019/2020) and 70% of adult Catholics praying daily (2023), yet only 38% attend weekly services.</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Believe in God (WVS 2012)&lt;/span&gt;&lt;span&gt;99.5%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill teal" style="width: 99.5%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Adult Catholics Praying Daily (SWS 2023)&lt;/span&gt;&lt;span&gt;70.0%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill blue" style="width: 70%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Weekly Service Attendance (SWS 2023)&lt;/span&gt;&lt;span&gt;38.0%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill rose" style="width: 38%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="warn-note"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;Cultural Alert (WVS 2012):&lt;/strong&gt; 65.8% expressed distrust toward people of other religions. Never position ECKANKAR as replacing Christianity; frame it as personal spiritual tools (HU, dreams, inner guidance) compatible with loving God.</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Four Unmet Needs &amp;amp; ECKANKAR Bridges&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;th&gt;Unmet Catholic Need&lt;/th&gt;&lt;th&gt;ECKANKAR Tool / Perspective&lt;/th&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;1. Direct Experience vs. Dry Dogma:&lt;/strong&gt; Repetitive rituals leave youth feeling "religious but not spiritual."&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;HU &amp;amp; Light and Sound:&lt;/strong&gt; A direct 5–20 minute daily practice to feel Divine Love personally.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;2. Guilt &amp;amp; Exclusion Fatigue:&lt;/strong&gt; Alienation over sexual moralizing, LGBTQ+ exclusion, and clerical scandals.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Soul &amp;amp; Karma as Learning:&lt;/strong&gt; Soul is inherently sacred; spiritual growth unfolds via choice and love, not fear.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;3. Mental Health &amp;amp; Burnout Crisis:&lt;/strong&gt; "Sacred burnout" and BPO/financial stress unaddressed by penance homilies.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Inner Peace &amp;amp; Soul Reset:&lt;/strong&gt; Acoustic stillness via HU for emotional resilience and clarity.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;4. Authentic Non-Judgmental Mentors:&lt;/strong&gt; Youth seek community (33%) &amp;amp; personal relationship with God (41%) without lectures.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Equal-Footed Spiritual Discussions:&lt;/strong&gt; Listening-first Sound of Soul circles with zero conversion pressure.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="genz" class="panel"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card" style="margin-bottom:18px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Interactive Message Packager for Gen Z &amp;amp; Millennials&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Select a demographic pain point or cultural trend to inspect the optimal ECKANKAR framing, tone, and channel strategy:&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pill-group" id="personaPills"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="pill-btn active" data-persona="bpo"&gt;BPO / Corporate Burnout&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="pill-btn" data-persona="tarot"&gt;TikTok Tarot &amp;amp; Healing Era&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="pill-btn" data-persona="sbnr"&gt;Reddit SBNR &amp;amp; Deconstructors&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="pill-btn" data-persona="thirdplace"&gt;Alcohol-Free Third Places&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="personaOutput" class="msg-preview"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Generational Stress Benchmarks&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Insurance, consulting, and wellness surveys in the Philippines show Millennials and Gen Zs facing acute work, financial, and family stress, particularly in BPO roles.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Gen Z Burnout (Deloitte via Lockton brief)&lt;/span&gt;&lt;span&gt;70%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill rose" style="width: 70%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Gen Z High Anxiety &amp;amp; Stress (MindYou brief)&lt;/span&gt;&lt;span&gt;68%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill rose" style="width: 68%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Millennial High Anxiety &amp;amp; Stress (MindYou brief)&lt;/span&gt;&lt;span&gt;48%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill" style="width: 48%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Gen Z Intensity Burnout (Deloitte via Intellect)&lt;/span&gt;&lt;span&gt;46%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill blue" style="width: 46%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Values Shift (Acumen 2025 Project Alphabet)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>In 2025, organized "faith" fell out of Filipinos' top five life values as &lt;strong&gt;health&lt;/strong&gt; and &lt;strong&gt;work-life balance&lt;/strong&gt; surged alongside &lt;strong&gt;family&lt;/strong&gt;.</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Strategic Takeaway&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>Do not lead with metaphysical terminology. Lead with &lt;strong&gt;emotional grounding, dream insights, and work-life spiritual resilience&lt;/strong&gt;—then introduce Soul Travel and past lives organically once trust is built.</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="families" class="panel"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="verdict-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Families, Parents &amp;amp; Kids Strategy (High-Potential Expansion Pillar)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>While &lt;strong&gt;eckankarphilippines.org&lt;/strong&gt; currently shows no dedicated family, kids, or youth programs publicly, ECKANKAR International already provides turnkey curricula via &lt;strong&gt;ECKparents.org&lt;/strong&gt; and the &lt;strong&gt;Youth &amp;amp; Family Programs (YFP) Portal&lt;/strong&gt;. Pairing these with Filipino parents' concerns over screen time and teen mental health creates a natural bridge—especially outside Metro Manila.</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Filipino Youth &amp;amp; Family Reality (YAFS5 &amp;amp; ACRI)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Youth Owning Smartphones (YAFS5)&lt;/span&gt;&lt;span&gt;92%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill blue" style="width: 92%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Youth Identifying as Roman Catholic (declining share)&lt;/span&gt;&lt;span&gt;75%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill" style="width: 75%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Raised by Both Biological Parents (YAFS5)&lt;/span&gt;&lt;span&gt;70%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill teal" style="width: 70%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-meta"&gt;&lt;span&gt;Youth (15–24) Who Considered Suicide (close to 1 in 5)&lt;/span&gt;&lt;span&gt;~20%&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bar-track"&gt;&lt;div class="bar-fill rose" style="width: 20%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>6 in 10 youth experiencing suicidal ideation did not reach out to anyone, and only 1 in 10 knew of prevention programs. Nearly all preschoolers exceed WHO screen-time limits.</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Age-Tiered ECK Family Packaging&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;th&gt;Age Tier&lt;/th&gt;&lt;th&gt;Ready ECK YFP / Parent Tools&lt;/th&gt;&lt;th&gt;Filipino Parent Hook&lt;/th&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Kids (5–11)&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Picture books (&lt;em&gt;When I Was Big&lt;/em&gt;, &lt;em&gt;Grandpa Went Away&lt;/em&gt;, &lt;em&gt;Davey Learns a Lesson about Karma&lt;/em&gt;); &lt;em&gt;The Temple Within Your Heart&lt;/em&gt;; &lt;em&gt;You Are a Star of God&lt;/em&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Screen-free bedtime HU calm, gentle dream listening, and joyful values without fear of hell&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Teens (13–17)&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;em&gt;Mastering Change in Your Life&lt;/em&gt; (1.5-hr workshop), Youth Discourses, Youth Music (&lt;em&gt;I am Soul&lt;/em&gt;, &lt;em&gt;Just Sing HU!&lt;/em&gt;)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Emotional resilience, navigating peer pressure, and self-worth without clerical lecturing&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Whole Family&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;em&gt;Your Family and the World of Dreams&lt;/em&gt; &amp;amp; &lt;em&gt;Create a Brighter World&lt;/em&gt; (1-hr family workshops)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;em&gt;"Your home can be a temple"&lt;/em&gt;—strengthening family bonds while respecting elders' traditions&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="competitors" class="panel"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Local "Mantras" &amp;amp; Indigenous Soul Bridges&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>Unlike Thailand's Pali chanting culture, the Philippines has almost no Buddhist base (~0.11% in 2025 WRD estimates). Vocal devotion centers on &lt;strong&gt;Rosaries/Hail Marys, Novenas, and Charismatic worship songs&lt;/strong&gt;.</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;The Pre-Colonial "Kalag" &amp;amp; Babaylan Bridge&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>Indigenous Philippine cosmology (&lt;em&gt;Anitism&lt;/em&gt;) distinguishes &lt;strong&gt;Ginhawa&lt;/strong&gt; (bodily vitality) from &lt;strong&gt;Kalag&lt;/strong&gt;—the astral soul in the head believed to detach during sleep and journey into the spirit world to create dreams, guided by a protector (&lt;em&gt;Abyan&lt;/em&gt;).</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;Why this matters:&lt;/strong&gt; Dream guidance and Soul Travel resonate naturally with Filipino heritage when distinguished respectfully from folk fears of &lt;em&gt;engkanto&lt;/em&gt;—while &lt;strong&gt;HU&lt;/strong&gt; is introduced simply as an ancient, universal song of love to God.</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Spiritual Competitors &amp;amp; Adjacent Groups&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;th&gt;Group&lt;/th&gt;&lt;th&gt;Model / Scale&lt;/th&gt;&lt;th&gt;ECKANKAR Differentiation&lt;/th&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;The Feast &amp;amp; Feast Youth&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Mass + upbeat worship + life/finance talks; ~3,500 weekly / 4k+ FeastCon&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Quiet personal inner experience (HU &amp;amp; dreams) vs. crowded stage preaching&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Couples for Christ (KFC / YFC)&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;All 81 PH provinces; structured family tiers (KFC 4–12, YFC 13–21)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Strict conservative stances (e.g., anti-divorce); ECK offers open spiritual inquiry for families&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Victory&lt;/strong&gt; (Evangelical)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;15 Metro Manila sites (BGC, Pasig); Victory Kids Camp &amp;amp; youth small groups&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;No rigid biblical exclusion; welcoming of SBNR &amp;amp; LGBTQ+ seekers&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Pranic Healing PH&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Founded 2002 in PH by Master Choa Kok Sui; subtle energy healing&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Adopt their proven phrasing: &lt;em&gt;"not a religion... brings you closer to God"&lt;/em&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Brahma Kumaris PH&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Free Raja Yoga meditation centers across PH&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Less ascetic/Indian-coded; integrates everyday life, dreams, &amp;amp; Soul Travel&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;&lt;strong&gt;Iglesia ni Cristo&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;2.81M (2.6%), 5,163 congregations; centralized discipline&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;Online forum voices note quiet "PIMO" youth seeking autonomous faith in God&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="language" class="panel"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card" style="margin-bottom:18px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;English Readiness &amp;amp; Regional City Matrix (Incl. Davao &amp;amp; Koronadal)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Filter cities and regions to assess English receptivity, religious composition, and local outreach strategy:&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pill-group" id="regionFilter"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="pill-btn active" data-region="all"&gt;All Key Hubs&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="pill-btn" data-region="ncr"&gt;Metro Manila (NCR)&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="pill-btn" data-region="vismin"&gt;Davao, Koronadal &amp;amp; Cebu&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="pill-btn" data-region="luzon"&gt;Provincial Luzon&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;table id="cityTable"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;City / Region&lt;/th&gt;&lt;th&gt;EF EPI Score&lt;/th&gt;&lt;th&gt;Local Context &amp;amp; Religion&lt;/th&gt;&lt;th&gt;Recommended Outreach Language &amp;amp; Format&lt;/th&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;tbody&gt;&lt;/tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="warn-note"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;Sociolinguistic Caution ("Nosebleed" &amp;amp; "Conyo"):&lt;/strong&gt; Although 2025 EF EPI scores Writing at 603 and Reading at 573 (Speaking 539), formal or pretentious English triggers &lt;em&gt;"Ay, nosebleed!"&lt;/em&gt; (&lt;em&gt;hiya&lt;/em&gt;/insecurity) or &lt;em&gt;"conyo"&lt;/em&gt; elitism backlash. Use warm, plain conversational English—and welcome Taglish, Cebuano, or Hiligaynon warmth in local circles.</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Spotlight: Davao City (Active In-Person Hub)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong&gt;Pop:&lt;/strong&gt; 1,848,947 (2024 PSA; 3rd largest city) • &lt;strong&gt;Language:&lt;/strong&gt; Cebuano/Bisaya • &lt;strong&gt;EF EPI:&lt;/strong&gt; 579 (2025) / 582 (2026); Region: 587 (#2 in PH).&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong&gt;Religion (2015 PSA):&lt;/strong&gt; 78.2% Roman Catholic, 6.2% Evangelical, 3.9% Islam, 2.2% INC, only 989 Buddhists. SEC legal credibility is vital given recent local sectarian tensions.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong&gt;Playbook:&lt;/strong&gt; Connect ~98,000 BPO workers (Lanang/Bajada) and Matina university youth via neutral conversational English and affordable study hubs (₱40–₱80/hr) directly into Davao's existing &lt;strong&gt;Friday 3:00 PM / Sunday 2:00 PM&lt;/strong&gt; in-person events.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Spotlight: Koronadal City (Marbel) &amp;amp; South Cotabato&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong&gt;Pop:&lt;/strong&gt; 201,844 (2024 PSA; 50,814 households) • &lt;strong&gt;Language:&lt;/strong&gt; ~95% Hiligaynon (Ilonggo) + Tagalog, Blaan, T'boli • &lt;strong&gt;SOCCSKSARGEN EF EPI:&lt;/strong&gt; 572 (GenSan: 586).&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong&gt;Religion (Provincial):&lt;/strong&gt; 64.66% Roman Catholic, &lt;strong&gt;22.35% Protestant/Evangelical&lt;/strong&gt; (far higher than Manila!), 4.31% Islam, 2.32% INC, plus B'laan &amp;amp; T'boli heritage.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong&gt;Playbook:&lt;/strong&gt; Skip "New Age café" branding entirely. Anchor on &lt;strong&gt;family harmony, dreams, and inner peace (&lt;em&gt;Paghidaet&lt;/em&gt;)&lt;/strong&gt; in quiet local cafés (e.g., Breads and Blends, The Brew Project PH) and around Notre Dame of Marbel University using plain English + Hiligaynon warmth.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section id="roadmap" class="panel"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;90-Day Action Plan (Leveraging SEC NGO Status &amp;amp; Active Hubs)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul class="step-list"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="num"&gt;1&lt;/span&gt;&lt;strong&gt;Unlock Mandaluyong ECK Center Hours:&lt;/strong&gt; Currently open Tue (12–3 PM) &amp;amp; Thu/Fri (1–4 PM) at Cityland Shaw Tower. Add Friday/Saturday evening "Soul Reset &amp;amp; Sound of Soul" sessions for nearby Ortigas BPO &amp;amp; CBD workers and families.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="num"&gt;2&lt;/span&gt;&lt;strong&gt;Scale Regional Pop-Ups &amp;amp; Map Vahanas:&lt;/strong&gt; Host 8–15 person cafés in Metro Manila &amp;amp; Cebu, amplify &lt;strong&gt;Davao City's&lt;/strong&gt; active Fri/Sun in-person rhythm, pilot family/peace circles in &lt;strong&gt;Koronadal City&lt;/strong&gt;, and internally map active provincial Vahanas.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="num"&gt;3&lt;/span&gt;&lt;strong&gt;Launch Families &amp;amp; Kids Pillar:&lt;/strong&gt; Add a dedicated Families &amp;amp; Kids page on &lt;em&gt;eckankarphilippines.org&lt;/em&gt; and run 1-hour &lt;em&gt;Your Family and the World of Dreams&lt;/em&gt; &amp;amp; teen &lt;em&gt;Mastering Change&lt;/em&gt; workshops.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="num"&gt;4&lt;/span&gt;&lt;strong&gt;Use SEC NGO Credentials (AN92000230):&lt;/strong&gt; Leverage corporate standing for university library book placements (Metro Manila, Davao, Marbel) and BPO employee stress-relief seminars.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;span class="num"&gt;5&lt;/span&gt;&lt;strong&gt;Build the Dual-Track Regional Funnel:&lt;/strong&gt; Run warm TikTok/FB Reels + Reddit threads → Facebook Messenger → live events under one SEA umbrella (&lt;em&gt;Experience Direct Spirituality&lt;/em&gt;), keeping Thailand (non-theistic Thai on LINE/Lemon8) separate from PH (God-affirming English/Taglish/regional warmth on FB/TikTok/Reddit).&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Regional Alignment Matrix (Thailand vs. Philippines)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;th&gt;Element&lt;/th&gt;&lt;th&gt;Shared Regional Core&lt;/th&gt;&lt;th&gt;Philippines Local Adaptation&lt;/th&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Core Hook&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Stress relief, dreams, Sound of Soul (HU)&lt;/td&gt;&lt;td&gt;Burnout recovery for BPO/Gen Z; God's personal love without guilt; Families &amp;amp; Kids calm&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Primary Channels&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Short-form video &amp;amp; community chat&lt;/td&gt;&lt;td&gt;Facebook, Messenger, TikTok, Reddit (vs. Thai LINE &amp;amp; Lemon8)&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Language&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Accessible, everyday tone&lt;/td&gt;&lt;td&gt;Warm conversational English + Taglish (NCR), neutral English (Davao/Cebu), Hiligaynon warmth (Koronadal)&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Venue Model&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Intimate, non-preachy third spaces&lt;/td&gt;&lt;td&gt;Partner cafés, study hubs + Mandaluyong evening hours + active Davao Fri/Sun hub&lt;/td&gt;&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p1">&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const tabBtns = document.querySelectorAll('nav.tabs button');</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const panels = document.querySelectorAll('section.panel');</p>
-<p class="p1"><span class="Apple-converted-space">  </span>tabBtns.forEach(btn =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>tabBtns.forEach(b =&gt; b.classList.remove('active'));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>panels.forEach(p =&gt; p.classList.remove('active'));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>btn.classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(btn.dataset.tab).classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>const personaData = {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>bpo: {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>tag: 'Target: Night-Shift BPO &amp; Young Urban Professionals',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: '"5-Minute Soul Reset: Quiet the Mental Noise After Work"',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>hook: 'Addresses Gen Z burnout and stress (68%–70% in local briefs) without sounding like a Sunday sermon.',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>eckTool: 'Introduce HU purely as a neutral, soothing vocal anchor (Sound of Soul) that reconnects them with inner peace and divine calm in 5–20 minutes.',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>channel: 'TikTok Reels, Facebook Reels, Friday evening Mandaluyong sessions, and Davao study hubs.'</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>tarot: {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>tag: 'Target: TikTok "Healing Era" &amp; Astrology/Tarot Seekers',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: '"Beyond Cards &amp; Horoscopes: Reading Your Own Inner Guidance &amp; Dreams"',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>hook: 'Honors their curiosity about meaning and signs without shaming astrology, then upgrades agency from external cards to direct inner truth.',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>eckTool: 'Dream journaling, inner intuition, and tapping into the culturally resonant wisdom of dreams (echoing ancestral kalag heritage).',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>channel: 'Instagram Carousels, TikTok storytelling (Taglish/English), and cozy weekend dream workshops.'</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>sbnr: {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>tag: 'Target: Spiritual-But-Not-Religious &amp; Disconnected Catholics',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: '"Spirituality Without Guilt, Fear, or Gatekeepers"',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>hook: 'Speaks directly to the 62% outside weekly church attendance who still pray or believe in God.',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>eckTool: 'Soul as a free, loved spark of God; karma as learning rather than punishment; zero obligation to leave family traditions.',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>channel: 'Thoughtful, non-promotional engagement on Reddit (15.1M PH users) + Messenger Q&amp;A groups.'</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>thirdplace: {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>tag: 'Target: Alcohol-Free Third-Place &amp; Book-Club Millennials/Gen Z',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: '"Sound of Soul &amp; Real Talk: Calmest Third Place After Hours"',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>hook: 'Taps into rising demand for meaningful, bar-free social spaces (like Silent Book Club Manila and Davao study hubs).',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>eckTool: '20-minute group HU chant followed by respectful, equal-footed spiritual conversation over coffee.',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>channel: 'Partner indie cafés in Metro Manila (Makati/BGC/Pasig/QC), Cebu, Davao, and Koronadal.'</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function renderPersona(key) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const d = personaData[key];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('personaOutput').innerHTML = `</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tag"&gt;${d.tag}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h4&gt;${d.title}&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;&lt;strong&gt;Why it resonates:&lt;/strong&gt; ${d.hook}&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;&lt;strong&gt;ECK Packaging:&lt;/strong&gt; ${d.eckTool}&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;&lt;strong&gt;Best Channels:&lt;/strong&gt; ${d.channel}&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>renderPersona('bpo');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('#personaPills button').forEach(btn =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('#personaPills button').forEach(b =&gt; b.classList.remove('active'));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>btn.classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderPersona(btn.dataset.persona);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>const cities = [</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Manila (City)', region: 'ncr', score: '603 (Very High)', context: '78.8% national Catholic norm; dense university &amp; urban core', lang: 'Conversational English + Taglish warmth' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Quezon City / NCR Avg (Mandaluyong/BGC/Makati)', region: 'ncr', score: '594 / 586 (High)', context: 'Major BPO &amp; corporate hub; Mandaluyong ECK Center nearby', lang: 'Plain English + evening/weekend sessions' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Cordillera (Baguio) &amp; Angeles City', region: 'luzon', score: '606 / 600 (Very High)', context: 'Top PH English region; successful Nov 2025 Baguio wellness event', lang: 'Pure Conversational English + wellness events' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Davao City (Davao Region: 587)', region: 'vismin', score: '579 (2026: 582)', context: '78.2% Catholic; Cebuano/Bisaya; 98k BPO workers; active Fri/Sun ECK hub', lang: 'Neutral English (avoid Tagalog) → Fri/Sun events &amp; study hubs' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Cebu City (Central Visayas: 576)', region: 'vismin', score: '585 (High)', context: 'Cebuano/Bisaya; vibrant university &amp; BPO third-place scene', lang: 'Neutral English over Manila Tagalog' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{ name: 'Koronadal City / SOCCSKSARGEN (GenSan: 586)', region: 'vismin', score: '572 Region (High)', context: '~95% Hiligaynon; 64.66% Catholic + 22.35% Protestant (provincial) + B’laan/T’boli', lang: 'Plain English + Hiligaynon warmth; Family &amp; Peace (Paghidaet) focus' }</p>
-<p class="p1"><span class="Apple-converted-space">  </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function renderCities(filter) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const tbody = document.querySelector('#cityTable tbody');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const filtered = filter === 'all' ? cities : cities.filter(c =&gt; c.region === filter);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>tbody.innerHTML = filtered.map(c =&gt; `</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;&lt;strong&gt;${c.name}&lt;/strong&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;td style="color:#f59e0b;font-weight:700;"&gt;${c.score}&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${c.context}&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${c.lang}&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>`).join('');</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>renderCities('all');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('#regionFilter button').forEach(btn =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('#regionFilter button').forEach(b =&gt; b.classList.remove('active'));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>btn.classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderCities(btn.dataset.region);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+<header>
+  <div class="container">
+    <div class="badge">Strategic Market Deep Dive • Regional Outreach (PH vs TH)</div>
+    <h1>Philippines Spiritual Market &amp; ECKANKAR Strategy</h1>
+    <p class="subtitle">
+      Comprehensive research dashboard evaluating Spiritual Café feasibility, unmet Roman Catholic needs, Gen Z &amp; Millennial messaging, Family &amp; Kids programming, active hubs, and regional dynamics in Metro Manila, Davao City, and Koronadal City.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">78.8%</div>
+        <div class="kpi-label">Roman Catholic (PSA 2020 Census; 85.65M of 108.67M household pop.)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val rose">38%</div>
+        <div class="kpi-label">Attend weekly services (SWS 2023), while 70% of adult Catholics pray daily</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val teal">68% / 48%</div>
+        <div class="kpi-label">Gen Z &amp; Millennial high anxiety/stress (MindYou); 70% Gen Z burnout (Deloitte via Lockton)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val blue">603 / 582</div>
+        <div class="kpi-label">Manila (EF EPI 2025) &amp; Davao City (2026) English scores — National avg: 569 (#28)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" role="tablist">
+    <button class="active" data-tab="overview">1. Verdict &amp; TH vs PH</button>
+    <button data-tab="catholic">2. Catholic Unmet Needs</button>
+    <button data-tab="genz">3. Gen Z &amp; Millennial Lab</button>
+    <button data-tab="families">4. Families &amp; Kids</button>
+    <button data-tab="competitors">5. Mantras &amp; Competitors</button>
+    <button data-tab="language">6. English, Davao &amp; Koronadal</button>
+    <button data-tab="roadmap">7. NGO &amp; 90-Day Plan</button>
+  </nav>
+
+  <section id="overview" class="panel active">
+    <div class="verdict-box">
+      <h2>Executive Verdict: Does "Spiritual Café" Work in the Philippines?</h2>
+      <p>
+        <strong>Yes—only if localized away from Bangkok's template.</strong> In Thailand (92.5%–93.5% official Theravada Buddhist; EF EPI 402; informal non-NGO presence), non-theistic café gatherings bypass barriers. In the Philippines (99.5% belief in God in WVS 2012; SEC-registered <em>ECKANKAR Society of the Philippines, Inc.</em>, Reg. No. AN92000230; Manila EF EPI 603), vague New Age cafés risk suspicion. Re-engineer the format into God-affirming <strong>"Soul Reset &amp; Dream Café"</strong> third-place sessions, integrate <strong>Families &amp; Kids</strong> programming, and expand Mandaluyong Center hours alongside provincial hubs like <strong>Davao City</strong> and <strong>Koronadal City</strong>.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Religious Landscape (PSA 2020 Census)</h2>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Roman Catholic (85.65M)</span><span>78.8%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 78.8%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Islam (6.98M)</span><span>6.4%</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 6.4%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Evangelical (5.25M)</span><span>4.8%</span></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width: 4.8%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Protestant — NCCP &amp; others (3.00M)</span><span>2.8%</span></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width: 2.8%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Iglesia ni Cristo (2.81M)</span><span>2.6%</span></div>
+          <div class="bar-track"><div class="bar-fill rose" style="width: 2.6%"></div></div>
+        </div>
+        <p style="margin-top:12px; font-size:0.84rem; color:#94a3b8;">
+          Declared "None" in PSA 2020 is near 0% (43,931 individuals). Meanwhile, Thailand is 92.5%–93.5% Buddhist officially (85%–90% academic estimates) with 32.7% affirming belief in God (WVS).
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Digital Ecosystem Comparison (Digital 2026)</h2>
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Thailand</th><th>Philippines</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Internet Users</td><td>67.8M (94.7%)</td><td>98.0M</td></tr>
+            <tr><td>Social Media Identities</td><td>56.6M (79.1%)</td><td>95.8M (81.9% of 117M)</td></tr>
+            <tr><td>Weekly Social Time</td><td>High regional use</td><td>~33h 50m/wk (Meltwater; top-ranked globally)</td></tr>
+            <tr><td>Top Discovery Channels</td><td>LINE, Lemon8, TikTok</td><td>Facebook (95.8M), Messenger (65.8M), TikTok 18+ (64.0M), YouTube (59.6M), Reddit (15.1M)</td></tr>
+            <tr><td>Legal ECK Structure</td><td>Non-NGO / informal</td><td>SEC-Registered Non-Stock Corp (AN92000230) + Mandaluyong &amp; Davao hubs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="catholic" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>The 62% Attendance Gap (SWS 2023)</h2>
+        <p>
+          Filipinos are stepping away from institutional pews while remaining deeply prayerful. SWS reported 83% viewing religion as "very important" (2019/2020) and 70% of adult Catholics praying daily (2023), yet only 38% attend weekly services.
+        </p>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Believe in God (WVS 2012)</span><span>99.5%</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 99.5%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Adult Catholics Praying Daily (SWS 2023)</span><span>70.0%</span></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width: 70%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Weekly Service Attendance (SWS 2023)</span><span>38.0%</span></div>
+          <div class="bar-track"><div class="bar-fill rose" style="width: 38%"></div></div>
+        </div>
+        <div class="warn-note">
+          <strong>Cultural Alert (WVS 2012):</strong> 65.8% expressed distrust toward people of other religions. Never position ECKANKAR as replacing Christianity; frame it as personal spiritual tools (HU, dreams, inner guidance) compatible with loving God.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Four Unmet Needs &amp; ECKANKAR Bridges</h2>
+        <table>
+          <thead>
+            <tr><th>Unmet Catholic Need</th><th>ECKANKAR Tool / Perspective</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Direct Experience vs. Dry Dogma:</strong> Repetitive rituals leave youth feeling "religious but not spiritual."</td>
+              <td><strong>HU &amp; Light and Sound:</strong> A direct 5–20 minute daily practice to feel Divine Love personally.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Guilt &amp; Exclusion Fatigue:</strong> Alienation over sexual moralizing, LGBTQ+ exclusion, and clerical scandals.</td>
+              <td><strong>Soul &amp; Karma as Learning:</strong> Soul is inherently sacred; spiritual growth unfolds via choice and love, not fear.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Mental Health &amp; Burnout Crisis:</strong> "Sacred burnout" and BPO/financial stress unaddressed by penance homilies.</td>
+              <td><strong>Inner Peace &amp; Soul Reset:</strong> Acoustic stillness via HU for emotional resilience and clarity.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Authentic Non-Judgmental Mentors:</strong> Youth seek community (33%) &amp; personal relationship with God (41%) without lectures.</td>
+              <td><strong>Equal-Footed Spiritual Discussions:</strong> Listening-first Sound of Soul circles with zero conversion pressure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="genz" class="panel">
+    <div class="card" style="margin-bottom:18px;">
+      <h2>Interactive Message Packager for Gen Z &amp; Millennials</h2>
+      <p>Select a demographic pain point or cultural trend to inspect the optimal ECKANKAR framing, tone, and channel strategy:</p>
+      <div class="pill-group" id="personaPills">
+        <button class="pill-btn active" data-persona="bpo">BPO / Corporate Burnout</button>
+        <button class="pill-btn" data-persona="tarot">TikTok Tarot &amp; Healing Era</button>
+        <button class="pill-btn" data-persona="sbnr">Reddit SBNR &amp; Deconstructors</button>
+        <button class="pill-btn" data-persona="thirdplace">Alcohol-Free Third Places</button>
+      </div>
+      <div id="personaOutput" class="msg-preview"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Generational Stress Benchmarks</h2>
+        <p>Insurance, consulting, and wellness surveys in the Philippines show Millennials and Gen Zs facing acute work, financial, and family stress, particularly in BPO roles.</p>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Gen Z Burnout (Deloitte via Lockton brief)</span><span>70%</span></div>
+          <div class="bar-track"><div class="bar-fill rose" style="width: 70%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Gen Z High Anxiety &amp; Stress (MindYou brief)</span><span>68%</span></div>
+          <div class="bar-track"><div class="bar-fill rose" style="width: 68%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Millennial High Anxiety &amp; Stress (MindYou brief)</span><span>48%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 48%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Gen Z Intensity Burnout (Deloitte via Intellect)</span><span>46%</span></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width: 46%"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Values Shift (Acumen 2025 Project Alphabet)</h2>
+        <p>
+          In 2025, organized "faith" fell out of Filipinos' top five life values as <strong>health</strong> and <strong>work-life balance</strong> surged alongside <strong>family</strong>.
+        </p>
+        <h3>Strategic Takeaway</h3>
+        <p>
+          Do not lead with metaphysical terminology. Lead with <strong>emotional grounding, dream insights, and work-life spiritual resilience</strong>—then introduce Soul Travel and past lives organically once trust is built.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="families" class="panel">
+    <div class="verdict-box">
+      <h2>Families, Parents &amp; Kids Strategy (High-Potential Expansion Pillar)</h2>
+      <p>
+        While <strong>eckankarphilippines.org</strong> currently shows no dedicated family, kids, or youth programs publicly, ECKANKAR International already provides turnkey curricula via <strong>ECKparents.org</strong> and the <strong>Youth &amp; Family Programs (YFP) Portal</strong>. Pairing these with Filipino parents' concerns over screen time and teen mental health creates a natural bridge—especially outside Metro Manila.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Filipino Youth &amp; Family Reality (YAFS5 &amp; ACRI)</h2>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Youth Owning Smartphones (YAFS5)</span><span>92%</span></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width: 92%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Youth Identifying as Roman Catholic (declining share)</span><span>75%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 75%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Raised by Both Biological Parents (YAFS5)</span><span>70%</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 70%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Youth (15–24) Who Considered Suicide (close to 1 in 5)</span><span>~20%</span></div>
+          <div class="bar-track"><div class="bar-fill rose" style="width: 20%"></div></div>
+        </div>
+        <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">
+          6 in 10 youth experiencing suicidal ideation did not reach out to anyone, and only 1 in 10 knew of prevention programs. Nearly all preschoolers exceed WHO screen-time limits.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Age-Tiered ECK Family Packaging</h2>
+        <table>
+          <thead>
+            <tr><th>Age Tier</th><th>Ready ECK YFP / Parent Tools</th><th>Filipino Parent Hook</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kids (5–11)</strong></td>
+              <td>Picture books (<em>When I Was Big</em>, <em>Grandpa Went Away</em>, <em>Davey Learns a Lesson about Karma</em>); <em>The Temple Within Your Heart</em>; <em>You Are a Star of God</em></td>
+              <td>Screen-free bedtime HU calm, gentle dream listening, and joyful values without fear of hell</td>
+            </tr>
+            <tr>
+              <td><strong>Teens (13–17)</strong></td>
+              <td><em>Mastering Change in Your Life</em> (1.5-hr workshop), Youth Discourses, Youth Music (<em>I am Soul</em>, <em>Just Sing HU!</em>)</td>
+              <td>Emotional resilience, navigating peer pressure, and self-worth without clerical lecturing</td>
+            </tr>
+            <tr>
+              <td><strong>Whole Family</strong></td>
+              <td><em>Your Family and the World of Dreams</em> &amp; <em>Create a Brighter World</em> (1-hr family workshops)</td>
+              <td><em>"Your home can be a temple"</em>—strengthening family bonds while respecting elders' traditions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="competitors" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Local "Mantras" &amp; Indigenous Soul Bridges</h2>
+        <p>
+          Unlike Thailand's Pali chanting culture, the Philippines has almost no Buddhist base (~0.11% in 2025 WRD estimates). Vocal devotion centers on <strong>Rosaries/Hail Marys, Novenas, and Charismatic worship songs</strong>.
+        </p>
+        <h3>The Pre-Colonial "Kalag" &amp; Babaylan Bridge</h3>
+        <p>
+          Indigenous Philippine cosmology (<em>Anitism</em>) distinguishes <strong>Ginhawa</strong> (bodily vitality) from <strong>Kalag</strong>—the astral soul in the head believed to detach during sleep and journey into the spirit world to create dreams, guided by a protector (<em>Abyan</em>).
+        </p>
+        <p>
+          <strong>Why this matters:</strong> Dream guidance and Soul Travel resonate naturally with Filipino heritage when distinguished respectfully from folk fears of <em>engkanto</em>—while <strong>HU</strong> is introduced simply as an ancient, universal song of love to God.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Spiritual Competitors &amp; Adjacent Groups</h2>
+        <table>
+          <thead>
+            <tr><th>Group</th><th>Model / Scale</th><th>ECKANKAR Differentiation</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>The Feast &amp; Feast Youth</strong></td>
+              <td>Mass + upbeat worship + life/finance talks; ~3,500 weekly / 4k+ FeastCon</td>
+              <td>Quiet personal inner experience (HU &amp; dreams) vs. crowded stage preaching</td>
+            </tr>
+            <tr>
+              <td><strong>Couples for Christ (KFC / YFC)</strong></td>
+              <td>All 81 PH provinces; structured family tiers (KFC 4–12, YFC 13–21)</td>
+              <td>Strict conservative stances (e.g., anti-divorce); ECK offers open spiritual inquiry for families</td>
+            </tr>
+            <tr>
+              <td><strong>Victory</strong> (Evangelical)</td>
+              <td>15 Metro Manila sites (BGC, Pasig); Victory Kids Camp &amp; youth small groups</td>
+              <td>No rigid biblical exclusion; welcoming of SBNR &amp; LGBTQ+ seekers</td>
+            </tr>
+            <tr>
+              <td><strong>Pranic Healing PH</strong></td>
+              <td>Founded 2002 in PH by Master Choa Kok Sui; subtle energy healing</td>
+              <td>Adopt their proven phrasing: <em>"not a religion... brings you closer to God"</em></td>
+            </tr>
+            <tr>
+              <td><strong>Brahma Kumaris PH</strong></td>
+              <td>Free Raja Yoga meditation centers across PH</td>
+              <td>Less ascetic/Indian-coded; integrates everyday life, dreams, &amp; Soul Travel</td>
+            </tr>
+            <tr>
+              <td><strong>Iglesia ni Cristo</strong></td>
+              <td>2.81M (2.6%), 5,163 congregations; centralized discipline</td>
+              <td>Online forum voices note quiet "PIMO" youth seeking autonomous faith in God</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="language" class="panel">
+    <div class="card" style="margin-bottom:18px;">
+      <h2>English Readiness &amp; Regional City Matrix (Incl. Davao &amp; Koronadal)</h2>
+      <p>Filter cities and regions to assess English receptivity, religious composition, and local outreach strategy:</p>
+      <div class="pill-group" id="regionFilter">
+        <button class="pill-btn active" data-region="all">All Key Hubs</button>
+        <button class="pill-btn" data-region="ncr">Metro Manila (NCR)</button>
+        <button class="pill-btn" data-region="vismin">Davao, Koronadal &amp; Cebu</button>
+        <button class="pill-btn" data-region="luzon">Provincial Luzon</button>
+      </div>
+      <table id="cityTable">
+        <thead>
+          <tr><th>City / Region</th><th>EF EPI Score</th><th>Local Context &amp; Religion</th><th>Recommended Outreach Language &amp; Format</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="warn-note">
+        <strong>Sociolinguistic Caution ("Nosebleed" &amp; "Conyo"):</strong> Although 2025 EF EPI scores Writing at 603 and Reading at 573 (Speaking 539), formal or pretentious English triggers <em>"Ay, nosebleed!"</em> (<em>hiya</em>/insecurity) or <em>"conyo"</em> elitism backlash. Use warm, plain conversational English—and welcome Taglish, Cebuano, or Hiligaynon warmth in local circles.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Spotlight: Davao City (Active In-Person Hub)</h2>
+        <p><strong>Pop:</strong> 1,848,947 (2024 PSA; 3rd largest city) • <strong>Language:</strong> Cebuano/Bisaya • <strong>EF EPI:</strong> 579 (2025) / 582 (2026); Region: 587 (#2 in PH).</p>
+        <p><strong>Religion (2015 PSA):</strong> 78.2% Roman Catholic, 6.2% Evangelical, 3.9% Islam, 2.2% INC, only 989 Buddhists. SEC legal credibility is vital given recent local sectarian tensions.</p>
+        <p><strong>Playbook:</strong> Connect ~98,000 BPO workers (Lanang/Bajada) and Matina university youth via neutral conversational English and affordable study hubs (₱40–₱80/hr) directly into Davao's existing <strong>Friday 3:00 PM / Sunday 2:00 PM</strong> in-person events.</p>
+      </div>
+
+      <div class="card">
+        <h2>Spotlight: Koronadal City (Marbel) &amp; South Cotabato</h2>
+        <p><strong>Pop:</strong> 201,844 (2024 PSA; 50,814 households) • <strong>Language:</strong> ~95% Hiligaynon (Ilonggo) + Tagalog, Blaan, T'boli • <strong>SOCCSKSARGEN EF EPI:</strong> 572 (GenSan: 586).</p>
+        <p><strong>Religion (Provincial):</strong> 64.66% Roman Catholic, <strong>22.35% Protestant/Evangelical</strong> (far higher than Manila!), 4.31% Islam, 2.32% INC, plus B'laan &amp; T'boli heritage.</p>
+        <p><strong>Playbook:</strong> Skip "New Age café" branding entirely. Anchor on <strong>family harmony, dreams, and inner peace (<em>Paghidaet</em>)</strong> in quiet local cafés (e.g., Breads and Blends, The Brew Project PH) and around Notre Dame of Marbel University using plain English + Hiligaynon warmth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>90-Day Action Plan (Leveraging SEC NGO Status &amp; Active Hubs)</h2>
+        <ul class="step-list">
+          <li><span class="num">1</span><strong>Unlock Mandaluyong ECK Center Hours:</strong> Currently open Tue (12–3 PM) &amp; Thu/Fri (1–4 PM) at Cityland Shaw Tower. Add Friday/Saturday evening "Soul Reset &amp; Sound of Soul" sessions for nearby Ortigas BPO &amp; CBD workers and families.</li>
+          <li><span class="num">2</span><strong>Scale Regional Pop-Ups &amp; Map Vahanas:</strong> Host 8–15 person cafés in Metro Manila &amp; Cebu, amplify <strong>Davao City's</strong> active Fri/Sun in-person rhythm, pilot family/peace circles in <strong>Koronadal City</strong>, and internally map active provincial Vahanas.</li>
+          <li><span class="num">3</span><strong>Launch Families &amp; Kids Pillar:</strong> Add a dedicated Families &amp; Kids page on <em>eckankarphilippines.org</em> and run 1-hour <em>Your Family and the World of Dreams</em> &amp; teen <em>Mastering Change</em> workshops.</li>
+          <li><span class="num">4</span><strong>Use SEC NGO Credentials (AN92000230):</strong> Leverage corporate standing for university library book placements (Metro Manila, Davao, Marbel) and BPO employee stress-relief seminars.</li>
+          <li><span class="num">5</span><strong>Build the Dual-Track Regional Funnel:</strong> Run warm TikTok/FB Reels + Reddit threads → Facebook Messenger → live events under one SEA umbrella (<em>Experience Direct Spirituality</em>), keeping Thailand (non-theistic Thai on LINE/Lemon8) separate from PH (God-affirming English/Taglish/regional warmth on FB/TikTok/Reddit).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Regional Alignment Matrix (Thailand vs. Philippines)</h2>
+        <table>
+          <thead>
+            <tr><th>Element</th><th>Shared Regional Core</th><th>Philippines Local Adaptation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Core Hook</strong></td><td>Stress relief, dreams, Sound of Soul (HU)</td><td>Burnout recovery for BPO/Gen Z; God's personal love without guilt; Families &amp; Kids calm</td></tr>
+            <tr><td><strong>Primary Channels</strong></td><td>Short-form video &amp; community chat</td><td>Facebook, Messenger, TikTok, Reddit (vs. Thai LINE &amp; Lemon8)</td></tr>
+            <tr><td><strong>Language</strong></td><td>Accessible, everyday tone</td><td>Warm conversational English + Taglish (NCR), neutral English (Davao/Cebu), Hiligaynon warmth (Koronadal)</td></tr>
+            <tr><td><strong>Venue Model</strong></td><td>Intimate, non-preachy third spaces</td><td>Partner cafés, study hubs + Mandaluyong evening hours + active Davao Fri/Sun hub</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const tabBtns = document.querySelectorAll('nav.tabs button');
+  const panels = document.querySelectorAll('section.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const personaData = {
+    bpo: {
+      tag: 'Target: Night-Shift BPO & Young Urban Professionals',
+      title: '"5-Minute Soul Reset: Quiet the Mental Noise After Work"',
+      hook: 'Addresses Gen Z burnout and stress (68%–70% in local briefs) without sounding like a Sunday sermon.',
+      eckTool: 'Introduce HU purely as a neutral, soothing vocal anchor (Sound of Soul) that reconnects them with inner peace and divine calm in 5–20 minutes.',
+      channel: 'TikTok Reels, Facebook Reels, Friday evening Mandaluyong sessions, and Davao study hubs.'
+    },
+    tarot: {
+      tag: 'Target: TikTok "Healing Era" & Astrology/Tarot Seekers',
+      title: '"Beyond Cards & Horoscopes: Reading Your Own Inner Guidance & Dreams"',
+      hook: 'Honors their curiosity about meaning and signs without shaming astrology, then upgrades agency from external cards to direct inner truth.',
+      eckTool: 'Dream journaling, inner intuition, and tapping into the culturally resonant wisdom of dreams (echoing ancestral kalag heritage).',
+      channel: 'Instagram Carousels, TikTok storytelling (Taglish/English), and cozy weekend dream workshops.'
+    },
+    sbnr: {
+      tag: 'Target: Spiritual-But-Not-Religious & Disconnected Catholics',
+      title: '"Spirituality Without Guilt, Fear, or Gatekeepers"',
+      hook: 'Speaks directly to the 62% outside weekly church attendance who still pray or believe in God.',
+      eckTool: 'Soul as a free, loved spark of God; karma as learning rather than punishment; zero obligation to leave family traditions.',
+      channel: 'Thoughtful, non-promotional engagement on Reddit (15.1M PH users) + Messenger Q&A groups.'
+    },
+    thirdplace: {
+      tag: 'Target: Alcohol-Free Third-Place & Book-Club Millennials/Gen Z',
+      title: '"Sound of Soul & Real Talk: Calmest Third Place After Hours"',
+      hook: 'Taps into rising demand for meaningful, bar-free social spaces (like Silent Book Club Manila and Davao study hubs).',
+      eckTool: '20-minute group HU chant followed by respectful, equal-footed spiritual conversation over coffee.',
+      channel: 'Partner indie cafés in Metro Manila (Makati/BGC/Pasig/QC), Cebu, Davao, and Koronadal.'
+    }
+  };
+
+  function renderPersona(key) {
+    const d = personaData[key];
+    document.getElementById('personaOutput').innerHTML = `
+      <div class="tag">${d.tag}</div>
+      <h4>${d.title}</h4>
+      <p><strong>Why it resonates:</strong> ${d.hook}</p>
+      <p><strong>ECK Packaging:</strong> ${d.eckTool}</p>
+      <p><strong>Best Channels:</strong> ${d.channel}</p>
+    `;
+  }
+  renderPersona('bpo');
+
+  document.querySelectorAll('#personaPills button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#personaPills button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPersona(btn.dataset.persona);
+    });
+  });
+
+  const cities = [
+    { name: 'Manila (City)', region: 'ncr', score: '603 (Very High)', context: '78.8% national Catholic norm; dense university & urban core', lang: 'Conversational English + Taglish warmth' },
+    { name: 'Quezon City / NCR Avg (Mandaluyong/BGC/Makati)', region: 'ncr', score: '594 / 586 (High)', context: 'Major BPO & corporate hub; Mandaluyong ECK Center nearby', lang: 'Plain English + evening/weekend sessions' },
+    { name: 'Cordillera (Baguio) & Angeles City', region: 'luzon', score: '606 / 600 (Very High)', context: 'Top PH English region; successful Nov 2025 Baguio wellness event', lang: 'Pure Conversational English + wellness events' },
+    { name: 'Davao City (Davao Region: 587)', region: 'vismin', score: '579 (2026: 582)', context: '78.2% Catholic; Cebuano/Bisaya; 98k BPO workers; active Fri/Sun ECK hub', lang: 'Neutral English (avoid Tagalog) → Fri/Sun events & study hubs' },
+    { name: 'Cebu City (Central Visayas: 576)', region: 'vismin', score: '585 (High)', context: 'Cebuano/Bisaya; vibrant university & BPO third-place scene', lang: 'Neutral English over Manila Tagalog' },
+    { name: 'Koronadal City / SOCCSKSARGEN (GenSan: 586)', region: 'vismin', score: '572 Region (High)', context: '~95% Hiligaynon; 64.66% Catholic + 22.35% Protestant (provincial) + B’laan/T’boli', lang: 'Plain English + Hiligaynon warmth; Family & Peace (Paghidaet) focus' }
+  ];
+
+  function renderCities(filter) {
+    const tbody = document.querySelector('#cityTable tbody');
+    const filtered = filter === 'all' ? cities : cities.filter(c => c.region === filter);
+    tbody.innerHTML = filtered.map(c => `
+      <tr>
+        <td><strong>${c.name}</strong></td>
+        <td style="color:#f59e0b;font-weight:700;">${c.score}</td>
+        <td>${c.context}</td>
+        <td>${c.lang}</td>
+      </tr>
+    `).join('');
+  }
+  renderCities('all');
+
+  document.querySelectorAll('#regionFilter button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#regionFilter button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCities(btn.dataset.region);
+    });
+  });
+</script>
 </body>
 </html>
